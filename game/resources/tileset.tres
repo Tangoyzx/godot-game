@@ -1,0 +1,20 @@
+[gd_resource type="TileSet" format=3 uid="uid://b6yyqff8p6q7q"]
+
+[ext_resource type="Texture2D" uid="uid://b1uk0qwm8nbad" path="res://assets/tiles.png" id="1_tex"]
+
+[sub_resource type="TileSetAtlasSource" id="Atlas_1"]
+texture = ExtResource("1_tex")
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-8, -8, 8, -8, 8, 8, -8, 8)
+3:0/0/physics_layer_0/polygon_0/one_way = true
+
+[resource]
+physics_layer_0/collision_layer = 1
+physics_layer_0/collision_mask = 0
+sources/0 = SubResource("Atlas_1")

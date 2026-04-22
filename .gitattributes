@@ -1,0 +1,20 @@
+# Normalize EOL for text files
+* text=auto eol=lf
+
+# Godot text resources
+*.tscn text eol=lf
+*.tres text eol=lf
+*.gd   text eol=lf
+*.cfg  text eol=lf
+*.godot text eol=lf
+
+# Binary assets (avoid EOL mutation)
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ogg binary
+*.wav binary
+*.mp3 binary
+*.ttf binary
+*.otf binary
