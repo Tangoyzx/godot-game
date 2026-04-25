@@ -1,0 +1,15 @@
+[gd_scene format=4]
+
+[ext_resource type="Script" path="res://scenes/ui/score_ui.gd" id="1_script"]
+
+[node name="ScoreUI" type="CanvasLayer"]
+layer = 100
+
+[node name="Label" type="Label" parent="."]
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 200.0
+offset_bottom = 48.0
+theme_type_variation = &"HeaderMedium"
+text = "积分: 0"
+script = ExtResource("1_script")

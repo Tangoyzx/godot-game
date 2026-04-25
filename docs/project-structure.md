@@ -27,6 +27,8 @@ godot-game/
     ├── project.godot                  # 项目配置
     ├── icon.svg
     ├── README.md                      # 运行说明、操作按键
+    ├── autoload/                      # 全局单例脚本
+    │   └── game_state.gd              # GameState（积分管理）
     ├── assets/                        # 美术/音频原始资源
     │   ├── player.png
     │   └── tiles.png
@@ -35,9 +37,18 @@ godot-game/
     └── scenes/                        # 场景 + 场景私有脚本
         ├── main.tscn
         ├── main.gd                    # 主场景私有脚本
-        └── player/
-            ├── player.tscn
-            └── player.gd              # 玩家私有脚本
+        ├── player/
+        │   ├── player.tscn
+        │   └── player.gd              # 玩家私有脚本
+        ├── items/                     # 道具系统
+        │   ├── base_item.gd           # 道具基类
+        │   ├── base_item.tscn
+        │   └── coin/                  # 金币道具
+        │       ├── coin.gd
+        │       └── coin.tscn
+        └── ui/                        # UI 系统
+            ├── score_ui.gd            # 积分显示 UI
+            └── score_ui.tscn
 ```
 
 ---
@@ -49,9 +60,9 @@ godot-game/
 | `game/scenes/<feature>/` | 场景 `.tscn` + 它专属的 `.gd / .tres / 子场景` | "只被这个场景用" |
 | `game/assets/` | PNG、JPG、WAV、OGG 等**原始美术/音频** | 二进制资产 |
 | `game/resources/` | 跨场景共享的 `.tres`（TileSet、主题、数据表） | 被 ≥ 2 个场景引用 |
+| `game/autoload/` | **全局单例**脚本（GameState、EventBus、AudioBus） | 需在 Project Settings → Autoload 注册 |
 | `game/components/` *(待建)* | 可挂载的**可复用组件脚本**（HealthComponent、HurtboxComponent） | 被多个对象 `add_child` 使用 |
 | `game/systems/` *(待建)* | 跨场景的**系统类**（SaveSystem、InputBuffer、StateMachine 基类） | 无对应场景，但有业务逻辑 |
-| `game/autoload/` *(待建)* | **全局单例**脚本（GameState、EventBus、AudioBus） | 需在 Project Settings → Autoload 注册 |
 | `game/addons/` *(待建)* | 第三方插件 | Godot AssetLib 下载的插件 |
 | `docs/` | 项目文档 | 所有非代码说明 |
 
@@ -148,4 +159,5 @@ game/autoload/
 
 | 日期 | 变更 |
 |---|---|
+| 2026-04-25 | 新增：道具系统（BaseItem + Coin）、积分系统（GameState + ScoreUI） |
 | 2026-04-22 | 初版：确立方式 A，记录当前结构与扩展规则 |
